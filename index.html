@@ -1,53 +1,14 @@
-<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ritmo • Hábitos</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f6fb;color:#24223d;font:15px system-ui;--v:#6946df}main,header div{width:min(1080px,92%);margin:auto}header{background:white;border-bottom:1px solid #e7e6ef}header div,nav,.row,article,.week{display:flex;align-items:center;gap:12px}header div{height:74px;justify-content:space-between}strong{font-size:24px;letter-spacing:-1px}strong i{background:var(--v);color:white;border-radius:11px;padding:3px 9px;font-style:normal}button,input,select{font:inherit;color:inherit;border:0;background:none;padding:10px;border-radius:10px}button{cursor:pointer;font-weight:600;font-size:14px}button:hover,.active{background:#efebff;color:var(--v)}.primary{background:var(--v);color:white;padding:11px 17px}.primary:hover{background:#5131bb}nav{color:#716e86}.avatar{background:#eae4ff;color:#6742c8;border-radius:50%;padding:11px;font-weight:700;font-size:13px}
-section{position:relative;overflow:hidden;margin:30px 0 24px;border-radius:22px;background:#30235e;color:white;padding:30px 36px}canvas,section:before{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}section:before{content:"";background:linear-gradient(90deg,#251950 3%,#302064ed 26%,transparent 70%);z-index:1}section div{position:relative;z-index:2}h1{margin:10px 0 6px;font-size:32px;letter-spacing:-1px}section span{color:#e2dcff}section b{color:#ffdb75}progress{display:block;accent-color:#ffd36c;width:260px;height:12px;margin:17px 0 5px}small{font-size:13px;color:#78758c}section small{color:#eee6ff}
-.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:22px;align-items:start;margin-bottom:50px}aside{display:grid;gap:18px}.card,dialog{background:white;border:1px solid #e6e4ef;border-radius:19px;padding:22px;box-shadow:0 3px 10px #30245a04}.row{justify-content:space-between}h2{font-size:20px;letter-spacing:-.6px;margin:0}.week{gap:5px;margin:16px 0 9px}.week button{flex:1;padding:9px 0;color:#79758c;font-size:12px}.week b{display:block;font-size:17px;margin-top:5px;color:#27233c}.week .chosen,.chosen b{background:var(--v);color:white}article{border-top:1px solid #eeedf5;padding:16px 0}article:last-child{padding-bottom:0}article div{flex:1;min-width:0;overflow-wrap:anywhere}article small{display:block;margin-top:4px}.icon{background:#f1edff;padding:10px;border-radius:13px;font-size:21px}.check{border:2px solid #d9d7e6;border-radius:8px;width:25px;height:25px;padding:0}.done{color:white;background:var(--v);border-color:var(--v)}.done+span+div b{text-decoration:line-through;color:#868296}.fire{color:#bd5918;background:#fff3e7;border-radius:20px;padding:5px 10px;font-weight:650;font-size:13px}.more{padding:6px;color:#807991}.link{color:var(--v)}.stats{display:flex;margin:20px 0 4px}.stats div{flex:1;text-align:center;border-right:1px solid #eeeaf5}.stats div:last-child{border:none}.stats b{display:block;font-size:26px;color:var(--v)}.empty{text-align:center;padding:22px 4px;color:#756e89;font-size:14px}.empty span{display:block;font-size:32px;margin-bottom:9px}dialog{width:min(420px,95%);color:inherit}dialog::backdrop{background:#1d154766}label{display:block;margin:18px 0}input:not([type=checkbox]),select{border:1px solid #ddd9eb;width:100%;margin-top:7px}input{accent-color:var(--v)}.days{display:flex;justify-content:space-between}.days label{text-align:center;font-size:12px;margin:8px 0}.days input{display:block;margin:6px auto;width:19px;height:19px}p{line-height:1.5}button:disabled{opacity:.4;cursor:default}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.avatar{display:none}nav{gap:0}nav button{padding:8px;font-size:12px}strong{font-size:19px}section{padding:22px 18px;margin:16px 0}section:before{background:linear-gradient(90deg,#251950ed,transparent 120%)}h1{font-size:25px}.card{padding:15px}article{gap:8px}.icon{padding:7px}.row{gap:3px}progress{width:180px}article small{font-size:11px}.primary{padding:10px}h2{font-size:18px}}
-</style>
-<header><div><strong><i>ϟ</i> Ritmo</strong><nav></nav><span class=avatar>LX</span></div></header>
-<main><section><canvas width=540 height=110></canvas><div id=hero></div></section><div id=body></div></main><dialog><form></form></dialog>
-<script>
-const $=s=>document.querySelector(s),ctx=$('canvas').getContext('2d')
-let seed=13,rand=()=> (seed=seed*16807%2147483647)/2147483647
-function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),w,h)}
-let g=ctx.createLinearGradient(0,0,0,87)
-;['#392777','#8453d9','#ed8aba','#ffd291'].forEach((c,i)=>g.addColorStop(i/3,c));rect(0,0,540,110,g)
-for(let i=0;i<105;i++){let x=rand()*540,y=rand()*48;rect(x,y,1,1,'#fff6dc');if(i%12==0){rect(x-2,y,5,1,'white');rect(x,y-2,1,5,'white')}}
-for(let i=-18;i<=18;i++){let r=Math.round(Math.sqrt(324-i*i));rect(376-r,51+i,2*r,1,'#fff1b4')}
-for(let i=0;i<24;i++)rect(rand()*540,35+rand()*33,6+Math.floor(rand()*42),1+Math.floor(rand()*2),'#ffcbce77')
-;['#ad66b9','#7447ac','#50358e','#251e55'].forEach((c,j)=>{
-let noise=0
-for(let x=0;x<540;x++){noise=noise*.94+rand()*2-1
-let y=j==3?Math.min(106,48+Math.abs(x-461)*.54,69+Math.abs(x-267)*.45)+noise:65+j*11+11*Math.sin(x/24+j*4)+6*Math.sin(x/11+j)+noise
-rect(x,y,1,110,c)
-if(j>=2&&rand()<.09&&Math.abs(x-461)>19){let h=Math.floor(rand()*18+6);for(let k=0;k<h;k++){let w=Math.floor(k*.21*(k%5===0?.6:1));rect(x-w,y-h+k,2*w+1,1,c)}}
-}})
-rect(461,23,2,29,'#291c51');for(let i=0;i<12;i++)rect(463,23+i,18-Math.min(i,11-i),1,'#ffcc56')
-const date=d=>new Date(d+'T12:00:00'),key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(d,n)=>{let t=date(d);t.setDate(t.getDate()+n);return key(t)},day=d=>date(d).getDay(),fmt=(d,o)=>date(d).toLocaleDateString('pt-BR',o),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-let today=key(new Date()),sel=today,page=0,period=today.slice(0,7),week=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],tabs=['Hoje','Agenda','Progresso'],icons=['📚','🏃','💧','🧘','💻','🎯','🌱','🎸','🚲','📝','💪','🌙'],data=JSON.parse(localStorage.ritmo1||'null')||{h:['Ler 10 páginas','Fazer atividade física','Beber 2 L de água','Meditar 5 minutos'].map((name,i)=>({name,icon:icons[i],days:[0,1,2,3,4,5,6],fire:true,log:[],start:today})),t:[]}
-const save=()=>{localStorage.ritmo1=JSON.stringify(data);render()},due=(h,d)=>h.days.includes(day(d)),count=(h,p)=>h.log.filter(d=>d.startsWith(p)).length
-function streak(h){let d=today,n=0;if(!h.log.includes(d))d=shift(d,-1)
-while(d>=h.start){if(due(h,d)){if(!h.log.includes(d))break;n++}d=shift(d,-1)}return n}
-function go(i){page=i;sel=today;render()}
-function toggle(k,i){let a=data[k][i];if(k=='t')a.done=!a.done;else{if(sel>today)return;a.start=sel<a.start?sel:a.start;a.log=a.log.includes(sel)?a.log.filter(d=>d!=sel):[...a.log,sel]}save()}
-function item(k,i,stats=false){let a=data[k][i],h=k=='h',done=h?a.log.includes(sel):a.done
-return `<article>${stats?'':`<button aria-label="Concluir ou desfazer ${esc(a.name)}" class="check ${done?'done':''}" onclick="toggle('${k}',${i})" ${h&&sel>today?'disabled':''}>${done?'✓':''}</button>`}<span class=icon>${h?a.icon:'📌'}</span><div><b>${esc(a.name)}</b><small>${h?stats?count(a,period)+' no mês · '+count(a,period.slice(0,4))+' no ano · '+a.log.length+' no total':(a.days.length==7?'Todos os dias':a.days.map(d=>week[d]).join(', '))+' · +10 XP':fmt(a.date,{dateStyle:'medium'})+(!done&&a.date<today?' · Atrasada':'')}</small></div>${h&&a.fire?'<span class=fire title="Ofensiva atual">🔥 '+streak(a)+'</span>':''}<button class=more aria-label="Editar" onclick="edit('${k}',${i})">•••</button></article>`}
-function move(n){sel=shift(sel,n);render()}
-function render(){
-let H=data.h,T=data.t,xp=H.reduce((s,h)=>s+h.log.length*10,0),level=1+Math.floor(xp/100),list=H.filter(h=>due(h,sel)),total=p=>H.reduce((s,h)=>s+count(h,p),0),tasks=T.slice().sort((a,b)=>a.done-b.done||a.date.localeCompare(b.date)),start=shift(sel,-day(sel)),p=page==2?period:sel.slice(0,7)
-$('nav').innerHTML=tabs.map((t,i)=>`<button class="${page==i?'active':''}" onclick="go(${i})">${t}</button>`).join('')
-$('#hero').innerHTML=`<b>★ &nbsp; Nível ${level}</b><h1>${page?tabs[page]:'Olá, Lucas!'}</h1><span>${page==1?'Suas tarefas com data marcada':page==2?'Seu histórico de hábitos':total(today)+' de '+H.filter(h=>due(h,today)).length+' hábitos concluídos hoje'}</span><progress value="${xp%100}" max=100></progress><small>${xp%100} / 100 XP &nbsp;·&nbsp; Nível ${level+1}</small>`
-let agenda=`<div class=card><div class=row><h2>${page?'Tarefas':'Próximas tarefas'}</h2><button class=link onclick="edit('t')">＋ Tarefa</button></div>${tasks.filter(t=>page||!t.done).slice(0,page?Infinity:4).map(t=>item('t',T.indexOf(t))).join('')||'<div class=empty><span>🗓️</span>Nenhuma tarefa pendente</div>'}${page?'':'<button class=link onclick="go(1)">Ver agenda →</button>'}</div>`
-let summary=`<div class=card><div class=row><h2>Hábitos concluídos</h2>${page?'':'<button class=link onclick="go(2)">Detalhes →</button>'}</div><div class=stats>${[[p,'Mês'],[p.slice(0,4),'Ano'],['','Total']].map(([s,l])=>'<div><b>'+total(s)+'</b><small>'+l+'</small></div>').join('')}</div></div>`
-$('#body').innerHTML=page==1?agenda:page==2?`<div class=grid><div class=card><div class=row><h2>Meus hábitos</h2><button class=primary onclick="edit('h')">＋ Novo hábito</button></div><input type=month value="${p}" onchange="if(this.value){period=this.value;render()}">${H.map((h,i)=>item('h',i,true)).join('')}</div><aside>${summary}<div class=card>🔥 A ofensiva conta os dias programados em sequência até hoje. Dias de descanso mantêm a sequência.<p>Cada conclusão vale 10 XP. A cada 100 XP você sobe de nível.</p></div></aside></div>`:`<div class=grid><div class=card><div class=row><h2>Hábitos do dia</h2><button class=primary onclick="edit('h')">＋ Novo hábito</button></div><div class=row style="margin-top:12px"><button onclick="move(-7)">‹</button><button onclick="go(0)">${fmt(sel,{day:'numeric',month:'long',year:'numeric'})} ${sel==today?'· Hoje':'· Voltar a hoje'}</button><button onclick="move(7)">›</button></div><div class=week>${week.map((w,i)=>{let d=shift(start,i);return `<button class="${sel==d?'chosen':''}" onclick="sel='${d}';render()">${w}<b>${date(d).getDate()}</b></button>`}).join('')}</div>${list.map(h=>item('h',H.indexOf(h))).join('')||'<p>Sem hábitos para este dia.</p>'}</div><aside>${summary}${agenda}</aside></div>`
-}
-function edit(k,i=-1){
-let h=k=='h',a=data[k][i]||{name:'',icon:icons[0],days:[0,1,2,3,4,5,6],fire:true,start:today,log:[],date:sel},f=$('form'),modal=$('dialog')
-f.innerHTML=`<div class=row><h2>${i<0?h?'Novo hábito':'Nova tarefa':h?'Editar hábito':'Editar tarefa'}</h2><button type=button onclick="this.closest('dialog').close()">✕</button></div><label>Nome<input required maxlength=100 autofocus name=title value="${esc(a.name)}"></label>${h?`<label>Ícone<select name=icon>${icons.map(c=>'<option '+(a.icon==c?'selected':'')+'>'+c+'</option>').join('')}</select></label>Dias da semana<div class=days>${week.map((w,j)=>`<label>${w}<input type=checkbox name=days value=${j} ${a.days.includes(j)?'checked':''}></label>`).join('')}</div><label><input type=checkbox name=fire ${a.fire?'checked':''}> 🔥 Acompanhar ofensiva</label><p><small>Alterar os dias recalcula a sequência. As conclusões ficam no histórico.</small></p>`:`<label>Data<input type=date name=date required value="${a.date}"></label>`}<div class=row>${i>=0?'<button type=button id=del style="color:#b33749">Excluir</button>':'<span></span>'}<button class=primary>Salvar</button></div>`
-if(i>=0)$('#del').onclick=()=>{if(confirm('Excluir este registro e todo o seu histórico?')){data[k].splice(i,1);modal.close();save()}}
-f.onsubmit=e=>{e.preventDefault();let v=new FormData(f),name=v.get('title').trim(),days=v.getAll('days').map(Number);if(!name||h&&!days.length)return alert('Preencha o nome e selecione ao menos um dia.');data[k][i<0?data[k].length:i]={...a,name,...(h?{days,fire:v.has('fire'),icon:v.get('icon')}:{date:v.get('date')})};modal.close();save()}
-modal.showModal()}
-setInterval(()=>{let d=key(new Date());if(today!=d){if(sel==today)sel=d;today=d;render()}},15000)
-save()
-</script></html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#6946df" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Ritmo • Hábitos</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
